@@ -6,7 +6,7 @@ Output: audited, render-verified .pptx.
 Set once per session:
 
 ```bash
-DATA=~/zylos/components/ppt-template
+DATA=~/zylos/components/pptx
 OFF=$DATA/vendor/anthropic-skills/skills/pptx/scripts
 TPL=$DATA/library/<name>
 ```
@@ -51,7 +51,7 @@ Replace `{{tokens}}` with real content. Rules:
 
 ```bash
 python3 $OFF/office/pack.py work/ out.pptx --original $TPL/template.pptx
-python3 ~/zylos/.claude/skills/ppt-template/scripts/audit.py out.pptx \
+python3 ~/zylos/.claude/skills/pptx/scripts/audit.py out.pptx \
     --template $TPL/template.pptx --whitelist-from-usage --fonts <fonts from design-spec.md>
 ```
 

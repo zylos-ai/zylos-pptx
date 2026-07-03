@@ -1,5 +1,5 @@
 ---
-name: ppt-template
+name: pptx
 version: 0.1.0
 description: >-
   PPT template asset pipeline — distill a reusable brand template from a finished
@@ -15,7 +15,7 @@ type: capability
 
 lifecycle:
   npm: false
-  data_dir: ~/zylos/components/ppt-template
+  data_dir: ~/zylos/components/pptx
   hooks:
     post-install: hooks/post-install.js
     post-upgrade: hooks/post-upgrade.js
@@ -24,7 +24,7 @@ lifecycle:
     - config.json
 
 upgrade:
-  repo: zylos-ai/zylos-ppt-template
+  repo: zylos-ai/zylos-pptx
   branch: main
 
 dependencies: []
@@ -47,7 +47,7 @@ is not in the library, run A first (ask for a source deck), then B.
 
 The heavy lifting uses **Anthropic's official pptx toolchain** (OOXML unpack → edit
 XML → clean → pack), fetched per-machine by `scripts/bootstrap_official.sh` into
-`~/zylos/components/ppt-template/vendor/anthropic-skills/` — never vendored into
+`~/zylos/components/pptx/vendor/anthropic-skills/` — never vendored into
 this repo (license: usage inside Claude services only; do not redistribute or fork
 those scripts into standalone products).
 
@@ -69,14 +69,14 @@ This component adds the asset layer the official skill lacks:
 ## Template library
 
 ```
-~/zylos/components/ppt-template/library/<name>/
+~/zylos/components/pptx/library/<name>/
 ├── template.pptx    # distilled, de-identified template
 ├── design-spec.md   # palette whitelist, fonts, slot constraints
 ├── preview.jpg      # layout thumbnail grid (show this when picking layouts)
 └── meta.json        # source, date, notes
 ```
 
-List templates: `ls ~/zylos/components/ppt-template/library/`. Multiple templates
+List templates: `ls ~/zylos/components/pptx/library/`. Multiple templates
 coexist; pick by name. `config.json` may set `default_template`.
 
 ## Non-negotiable rules

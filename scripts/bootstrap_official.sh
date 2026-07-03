@@ -4,7 +4,7 @@
 # component (license: Anthropic all-rights-reserved, usage inside Claude
 # services only) — each machine fetches its own copy from the public repo.
 set -e
-VENDOR="$HOME/zylos/components/ppt-template/vendor/anthropic-skills"
+VENDOR="$HOME/zylos/components/pptx/vendor/anthropic-skills"
 if [ -f "$VENDOR/skills/pptx/scripts/office/unpack.py" ]; then
   echo "official pptx toolchain already present: $VENDOR"
   exit 0

@@ -1,4 +1,4 @@
-# zylos-ppt-template
+# zylos-pptx
 
 PPT template asset pipeline for Zylos agents: distill reusable brand templates from
 finished decks, keep them in a local library, generate new on-brand decks from them,
@@ -11,7 +11,7 @@ time — not redistributed here.
 ## Install
 
 ```bash
-zylos add ppt-template
+zylos add pptx
 ```
 
 ## What it adds over the official pptx skill

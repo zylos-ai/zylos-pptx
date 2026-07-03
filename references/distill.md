@@ -7,9 +7,9 @@ clean .potx). Output: a library entry (`template.pptx` + `design-spec.md` +
 Set once per session:
 
 ```bash
-DATA=~/zylos/components/ppt-template
+DATA=~/zylos/components/pptx
 OFF=$DATA/vendor/anthropic-skills/skills/pptx/scripts
-bash ~/zylos/.claude/skills/ppt-template/scripts/bootstrap_official.sh  # idempotent
+bash ~/zylos/.claude/skills/pptx/scripts/bootstrap_official.sh  # idempotent
 ```
 
 ## 1. Survey
@@ -80,7 +80,7 @@ card backgrounds, the owner's own logo, illustrations).
 
 ```bash
 python3 $OFF/office/pack.py unpacked/ template.pptx --original deck.pptx
-python3 ~/zylos/.claude/skills/ppt-template/scripts/extract_spec.py template.pptx -o design-spec.md
+python3 ~/zylos/.claude/skills/pptx/scripts/extract_spec.py template.pptx -o design-spec.md
 python3 $OFF/thumbnail.py template.pptx template-overview --cols 4
 ```
 
@@ -93,5 +93,5 @@ Record slot-width constraints discovered here into design-spec.md by hand (e.g.
 ## 6. Register
 
 ```bash
-python3 ~/zylos/.claude/skills/ppt-template/scripts/lib_add.py template.pptx design-spec.md <name> --source "original.pptx" --notes "..."
+python3 ~/zylos/.claude/skills/pptx/scripts/lib_add.py template.pptx design-spec.md <name> --source "original.pptx" --notes "..."
 ```

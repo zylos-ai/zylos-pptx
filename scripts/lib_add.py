@@ -3,13 +3,13 @@
 
 Usage: python3 lib_add.py <template.pptx> <design-spec.md> <name> [--source "..."] [--notes "..."]
 
-Creates ~/zylos/components/ppt-template/library/<name>/ with template.pptx,
+Creates ~/zylos/components/pptx/library/<name>/ with template.pptx,
 design-spec.md, preview.jpg (rendered via the official thumbnail.py) and meta.json.
 """
 import argparse, datetime, json, shutil, subprocess, sys
 from pathlib import Path
 
-DATA = Path.home() / 'zylos/components/ppt-template'
+DATA = Path.home() / 'zylos/components/pptx'
 LIB = DATA / 'library'
 THUMB = DATA / 'vendor/anthropic-skills/skills/pptx/scripts/thumbnail.py'
 

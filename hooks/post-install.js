@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Post-install hook for zylos-ppt-template
+ * Post-install hook for zylos-pptx
  *
  * - Creates data directories (library/)
  * - Creates default config.json
@@ -13,10 +13,10 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 
 const HOME = process.env.HOME;
-const DATA_DIR = path.join(HOME, 'zylos/components/ppt-template');
-const SKILL_DIR = path.join(HOME, 'zylos/.claude/skills/ppt-template');
+const DATA_DIR = path.join(HOME, 'zylos/components/pptx');
+const SKILL_DIR = path.join(HOME, 'zylos/.claude/skills/pptx');
 
-console.log('[post-install] Running ppt-template setup...\n');
+console.log('[post-install] Running pptx setup...\n');
 
 fs.mkdirSync(path.join(DATA_DIR, 'library'), { recursive: true });
 console.log('  - library/');
