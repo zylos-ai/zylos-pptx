@@ -2,15 +2,11 @@
 name: pptx
 version: 0.1.0
 description: >-
-  PPT template asset pipeline — distill a reusable brand template from a finished
-  .pptx (strip business content to {{placeholders}}, keep all design), store it in
-  a local template library, generate new on-brand decks from stored templates, and
-  hard-audit color/font compliance. Use when: (1) user provides a finished deck to
-  turn into a reusable template ("把这份PPT做成模板", "留存模板", "extract a template"),
-  (2) user wants a new deck following a stored/company template ("按模板做PPT",
-  "用XX模板生成", "make slides matching our template"), (3) user asks to audit a deck
-  against brand colors/fonts, (4) any "PPT 跑色 / 配色不对 / 不像我们的模板 / 品牌不一致"
-  complaint about generated slides.
+  PPT template asset pipeline: distill a reusable brand template from a finished
+  .pptx, generate on-brand decks from stored templates, audit color/font
+  compliance. Use when the user wants a deck turned into a template
+  ("把这份PPT做成模板"), a deck from a stored/company template ("按模板做PPT"), a
+  brand color/font audit, or complains generated slides are off-brand ("PPT 跑色").
 type: capability
 
 lifecycle:
@@ -35,13 +31,19 @@ dependencies: []
 Two scenarios, one asset chain:
 
 - **Scenario A — 建库 (distill, low-frequency)**: finished .pptx → de-identified
-  `template.pptx` + `design-spec.md`, registered in the library.
+  `template.pptx` (business content stripped to `{{placeholders}}`, all design kept)
+  + `design-spec.md`, registered in the library.
   Full workflow: [references/distill.md](references/distill.md)
 - **Scenario B — 用库 (generate, high-frequency)**: new content + stored template →
   new deck → audit → render QA. Full workflow: [references/generate.md](references/generate.md)
 
 Routing: "把这份PPT做成模板/留存" → A. "按模板做一份PPT" → B; if the named template
 is not in the library, run A first (ask for a source deck), then B.
+
+Trigger phrases: A — "把这份PPT做成模板", "留存模板", "extract a template";
+B — "按模板做PPT", "用XX模板生成", "make slides matching our template". Also use this
+skill when the user asks to audit a deck against brand colors/fonts (`audit.py`), or
+for any "PPT 跑色 / 配色不对 / 不像我们的模板 / 品牌不一致" complaint about generated slides.
 
 ## Foundations
 
